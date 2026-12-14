@@ -1,0 +1,16 @@
+{
+  "@@locale": "ar",
+  "enterYourName": "يرجى إدخال اسمك",
+  "enterValidName": "يجب أن يكون الاسم 3 أحرف على الأقل",
+  "enterYourEmail": "يرجى إدخال بريدك الإلكتروني",
+  "enterValidEmail": "يرجى إدخال بريد إلكتروني صحيح",
+  "enterYourPassword": "يرجى إدخال كلمة المرور",
+  "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+  "passwordWeak": "يجب أن تحتوي كلمة المرور على حرف كبير وحرف صغير ورقم ورمز خاص",
+  "confirmYourPassword": "يرجى تأكيد كلمة المرور",
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
+  "enterEventTitle": "يرجى إدخال عنوان الحدث",
+  "eventTitleTooShort": "يجب أن يكون عنوان الحدث 3 أحرف على الأقل",
+  "enterEventDescription": "يرجى إدخال وصف الحدث",
+  "eventDescriptionTooShort": "يجب أن يكون وصف الحدث 10 أحرف على الأقل"
+}

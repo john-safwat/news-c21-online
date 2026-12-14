@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "enterYourName": "Please enter your name",
+  "enterValidName": "Name must be at least 3 characters",
+  "enterYourEmail": "Please enter your email",
+  "enterValidEmail": "Please enter a valid email address",
+  "enterYourPassword": "Please enter your password",
+  "passwordTooShort": "Password must be at least 8 characters",
+  "passwordWeak": "Password must include uppercase, lowercase, a number, and a special character",
+  "confirmYourPassword": "Please confirm your password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "enterEventTitle": "Please enter an event title",
+  "eventTitleTooShort": "Event title must be at least 3 characters",
+  "enterEventDescription": "Please enter an event description",
+  "eventDescriptionTooShort": "Event description must be at least 10 characters"
+  }
