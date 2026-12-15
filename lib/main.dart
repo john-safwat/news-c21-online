@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:new_c21_online/core/l10n/app_localizations.dart';
 import 'package:new_c21_online/core/l10n/app_localizations_ar.dart';
 import 'package:new_c21_online/core/provider/app_config_provider.dart';
@@ -9,7 +10,9 @@ import 'package:new_c21_online/ui/home/home_screen.dart';
 import 'package:new_c21_online/ui/splash/splash_screen.dart';
 import 'package:provider/provider.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load();
   runApp(MyApp());
 }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:new_c21_online/api_client/api_client.dart';
+import 'package:new_c21_online/api_client/dio_provider.dart';
+import 'package:new_c21_online/api_client/news_api_client.dart';
 import 'package:new_c21_online/core/extensions/context_extension.dart';
 import 'package:new_c21_online/core/extensions/widget_extension.dart';
 import 'package:new_c21_online/models/articles_response.dart';
@@ -17,7 +18,7 @@ class NewsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<SourcesResponse>(
-      future: ApiClient().getSources(category.id),
+      future: NewsApiClient(provideDio()).getSources(category.id),
       builder: (context, snapshot) {
         if (snapshot.connectionState == .waiting) {
           return Center(child: CircularProgressIndicator());
@@ -74,7 +75,7 @@ class _NewsBodyState extends State<NewsBody> {
         ),
         Expanded(
           child: FutureBuilder<ArticlesResponse>(
-            future: ApiClient().getArticles(
+            future: NewsApiClient(provideDio()).getArticles(
               widget.sources[selectedIndex].id ?? "",
             ),
             builder: (context, snapshot) {
