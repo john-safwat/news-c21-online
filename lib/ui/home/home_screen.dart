@@ -22,9 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     AppConfigProvider provider = Provider.of<AppConfigProvider>(context);
     return Scaffold(
-      drawer: Drawer(
-        child: drawerUI(),
-      ),
+      drawer: Drawer(child: drawerUI(provider)),
       appBar: AppBar(
         title: Text(
           index == -1
@@ -44,22 +42,24 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: index == -1
           ? HomeTab(onCategoryClick: changeSelectedIndex)
-          : NewsTab(category: categories[index],),
+          : NewsTab(category: categories[index]),
     );
   }
 
-  Widget drawerUI(){
+  Widget drawerUI(AppConfigProvider provider) {
     return Column(
       children: [
         Container(
           height: 200,
           width: double.infinity,
           color: context.colors.primary,
-          child: Center(child: Text("News App" , style: context.titleMedium,),),
+          child: Center(child: Text("News App", style: context.titleMedium!.copyWith(
+            color: context.colors.surface
+          ))),
         ),
         16.verticalSpacing,
         InkWell(
-          onTap: (){
+          onTap: () {
             changeSelectedIndex(-1);
             Navigator.pop(context);
           },
@@ -67,13 +67,88 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.all(16.0),
             child: Row(
               children: [
-                Icon(IconsaxPlusLinear.home,),
+                Icon(IconsaxPlusLinear.home),
                 16.horizontalSpacing,
-                Text("Go To Home")
+                Text("Go To Home", style: context.labelMedium),
               ],
             ),
           ),
-        )
+        ),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Divider()),
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              Icon(IconsaxPlusLinear.color_swatch),
+              8.horizontalSpacing,
+              Text("Theme", style: context.labelMedium),
+            ],
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(width: 1, color: context.colors.primary),
+          ),
+          child: DropdownButton<ThemeMode>(
+            value: provider.themeMode,
+            isExpanded: true,
+            underline: SizedBox(),
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            items: [
+              DropdownMenuItem<ThemeMode>(
+                value: ThemeMode.dark,
+                child: Text("Dark"),
+              ),
+              DropdownMenuItem<ThemeMode>(
+                value: ThemeMode.light,
+                child: Text("Light"),
+              ),
+            ],
+            onChanged: (ThemeMode? value) {
+              provider.changeTheme(value ?? ThemeMode.dark);
+            },
+          ),
+        ),
+        16.verticalSpacing,
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Divider()),
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              Icon(IconsaxPlusLinear.language_circle),
+              8.horizontalSpacing,
+              Text("Language", style: context.labelMedium),
+            ],
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(width: 1, color: context.colors.primary),
+          ),
+          child: DropdownButton<String>(
+            value: provider.locale,
+            isExpanded: true,
+            underline: SizedBox(),
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            items: [
+              DropdownMenuItem<String>(
+                value: "en",
+                child: Text("English"),
+              ),
+              DropdownMenuItem<String>(
+                value: "ar",
+                child: Text("Arabic"),
+              ),
+            ],
+            onChanged: (String? value) {
+              provider.changeLanguage(value ?? "en");
+            },
+          ),
+        ),
       ],
     );
   }

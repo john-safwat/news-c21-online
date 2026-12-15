@@ -16,9 +16,7 @@ class AppTheme {
       foregroundColor: appColors.onSurface,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: TextStyle(
-        fontSize: 18
-      )
+      titleTextStyle: TextStyle(fontSize: 18 , color: appColors.primary),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: appColors.inputBackground,
@@ -86,22 +84,22 @@ class AppTheme {
     textTheme: TextTheme(
       titleLarge: TextStyle(
         fontSize: 32,
-        color: appColors.secondaryText,
+        color: appColors.primary,
         fontWeight: .bold,
       ),
       titleMedium: TextStyle(
         fontSize: 22,
-        color: appColors.secondaryText,
+        color: appColors.primary,
         fontWeight: .bold,
       ),
       titleSmall: TextStyle(
         fontSize: 20,
-        color: appColors.secondaryText,
+        color: appColors.primary,
         fontWeight: .bold,
       ),
-      labelLarge: TextStyle(fontSize: 22, color: appColors.secondaryText),
-      labelMedium: TextStyle(fontSize: 20, color: appColors.secondaryText),
-      labelSmall: TextStyle(fontSize: 18, color: appColors.secondaryText),
+      labelLarge: TextStyle(fontSize: 22, color: appColors.primary),
+      labelMedium: TextStyle(fontSize: 20, color: appColors.primary),
+      labelSmall: TextStyle(fontSize: 18, color: appColors.primary),
       bodyLarge: TextStyle(fontSize: 16, color: appColors.secondaryText),
       bodyMedium: TextStyle(fontSize: 14, color: appColors.secondaryText),
       bodySmall: TextStyle(fontSize: 12, color: appColors.secondaryText),

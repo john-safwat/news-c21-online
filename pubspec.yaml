@@ -40,6 +40,8 @@ dependencies:
   intl: any
   iconsax_plus: ^1.0.0
   dio:
+  cached_network_image: ^4.1.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

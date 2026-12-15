@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:new_c21_online/models/articles_response.dart';
 import 'package:new_c21_online/models/sources_response.dart';
 
 class ApiClient {
@@ -14,5 +15,14 @@ class ApiClient {
       options: Options(headers: {"Authorization": apiKey}),
     );
     return SourcesResponse.fromJson(response.data);
+  }
+
+  Future<ArticlesResponse> getArticles(String sourceId) async {
+    var response = await dio.get(
+      "/v2/top-headlines",
+      queryParameters: {"sources": sourceId},
+      options: Options(headers: {"Authorization": apiKey}),
+    );
+    return ArticlesResponse.fromJson(response.data);
   }
 }
