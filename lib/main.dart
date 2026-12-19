@@ -7,6 +7,7 @@ import 'package:new_c21_online/core/routes/app_routes.dart';
 import 'package:new_c21_online/core/theme/app_colors.dart';
 import 'package:new_c21_online/core/theme/app_theme.dart';
 import 'package:new_c21_online/ui/home/home_screen.dart';
+import 'package:new_c21_online/ui/search/search_screen.dart';
 import 'package:new_c21_online/ui/splash/splash_screen.dart';
 import 'package:provider/provider.dart';
 
@@ -28,6 +29,7 @@ class MyApp extends StatelessWidget {
           routes: {
             AppRoutes.splash: (_) => SplashScreen(),
             AppRoutes.home: (_) => HomeScreen(),
+            AppRoutes.search: (_) => SearchScreen(),
           },
           initialRoute: AppRoutes.splash,
           themeMode: provider.themeMode,
