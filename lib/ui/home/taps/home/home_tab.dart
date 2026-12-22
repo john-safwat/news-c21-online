@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:new_c21_online/core/extensions/context_extension.dart';
 import 'package:new_c21_online/core/extensions/widget_extension.dart';
 import 'package:new_c21_online/core/provider/app_config_provider.dart';
-import 'package:new_c21_online/models/news_category.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../domain/entity/news_category.dart';
 
 class HomeTab extends StatelessWidget {
   final Function(int) onCategoryClick;

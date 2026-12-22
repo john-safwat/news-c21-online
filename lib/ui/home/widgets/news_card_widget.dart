@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:new_c21_online/core/extensions/context_extension.dart';
 import 'package:new_c21_online/core/provider/app_config_provider.dart';
-import 'package:new_c21_online/models/articles_response.dart';
+import 'package:new_c21_online/domain/entity/article.dart';
 import 'package:provider/provider.dart';
 
 class NewsCardWidget extends StatelessWidget {
@@ -28,7 +28,7 @@ class NewsCardWidget extends StatelessWidget {
             child: CachedNetworkImage(
               imageUrl: article.urlToImage ?? "",
               imageBuilder: ((context, imageProvider) =>
-                  Image(image: imageProvider , fit: .cover,)),
+                  Image(image: imageProvider, fit: .cover)),
               placeholder: (_, _) => Center(
                 child: Image.asset(
                   "assets/images/${provider.isDark ? "dark" : "light"}/news_logo.png",
@@ -41,7 +41,6 @@ class NewsCardWidget extends StatelessWidget {
               ),
               height: 200,
               width: double.infinity,
-
             ),
           ),
           Text(

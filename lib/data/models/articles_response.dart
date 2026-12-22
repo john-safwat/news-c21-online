@@ -14,7 +14,7 @@ class ArticlesResponse {
     if (json['articles'] != null) {
       articles = [];
       json['articles'].forEach((v) {
-        articles?.add(Article.fromJson(v));
+        articles?.add(ArticleResponse.fromJson(v));
       });
     }
   }
@@ -22,7 +22,7 @@ class ArticlesResponse {
   String? code;
   String? message;
   num? totalResults;
-  List<Article>? articles;
+  List<ArticleResponse>? articles;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -38,8 +38,8 @@ class ArticlesResponse {
 
 }
 
-class Article {
-  Article({
+class ArticleResponse {
+  ArticleResponse({
       this.author, 
       this.title, 
       this.description, 
@@ -48,7 +48,7 @@ class Article {
       this.publishedAt, 
       this.content,});
 
-  Article.fromJson(dynamic json) {
+  ArticleResponse.fromJson(dynamic json) {
     author = json['author'];
     title = json['title'];
     description = json['description'];

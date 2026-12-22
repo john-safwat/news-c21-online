@@ -5,12 +5,12 @@ import 'package:new_c21_online/core/extensions/context_extension.dart';
 import 'package:new_c21_online/core/extensions/widget_extension.dart';
 import 'package:new_c21_online/core/provider/app_config_provider.dart';
 import 'package:new_c21_online/core/routes/app_routes.dart';
-import 'package:new_c21_online/models/news_category.dart';
 import 'package:new_c21_online/ui/home/home_view_model.dart';
 import 'package:new_c21_online/ui/home/taps/home/home_tab.dart';
 import 'package:new_c21_online/ui/home/taps/news/news_tab.dart';
 import 'package:provider/provider.dart';
 
+import '../../domain/entity/news_category.dart';
 import 'home_navigator.dart';
 
 class HomeScreen extends StatefulWidget {

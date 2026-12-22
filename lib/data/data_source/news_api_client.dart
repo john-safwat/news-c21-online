@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:new_c21_online/models/articles_response.dart';
-import 'package:new_c21_online/models/sources_response.dart';
+import 'package:new_c21_online/data/models/articles_response.dart';
+import 'package:new_c21_online/data/models/sources_response.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'news_api_client.g.dart';

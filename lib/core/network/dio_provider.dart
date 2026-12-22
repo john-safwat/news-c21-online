@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:new_c21_online/api_client/api_key_interceptor.dart';
+import 'package:new_c21_online/core/network/api_key_interceptor.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 Dio provideDio() {

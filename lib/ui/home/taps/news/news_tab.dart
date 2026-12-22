@@ -3,8 +3,7 @@ import 'package:new_c21_online/core/base/base_state.dart';
 
 import 'package:new_c21_online/core/extensions/context_extension.dart';
 import 'package:new_c21_online/core/extensions/widget_extension.dart';
-
-import 'package:new_c21_online/models/news_category.dart';
+import 'package:new_c21_online/domain/entity/news_category.dart';
 
 import 'package:new_c21_online/ui/home/taps/news/news_view_model.dart';
 import 'package:provider/provider.dart';
