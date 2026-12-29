@@ -1,17 +1,21 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:new_c21_online/core/base/base_state.dart';
 import 'package:new_c21_online/core/extensions/context_extension.dart';
 import 'package:new_c21_online/core/extensions/widget_extension.dart';
 import 'package:new_c21_online/core/provider/app_config_provider.dart';
 import 'package:new_c21_online/core/routes/app_routes.dart';
-import 'package:new_c21_online/ui/home/home_view_model.dart';
+import 'package:new_c21_online/ui/home/home_actions.dart';
+import 'package:new_c21_online/ui/home/home_cubit.dart';
+import 'package:new_c21_online/ui/home/home_state.dart';
 import 'package:new_c21_online/ui/home/taps/home/home_tab.dart';
 import 'package:new_c21_online/ui/home/taps/news/news_tab.dart';
 import 'package:provider/provider.dart';
 
 import '../../domain/entity/news_category.dart';
-import 'home_navigator.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,15 +24,24 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel> implements HomeNavigator {
-  @override
-  void goBack() {
-    Navigator.pop(context);
-  }
+class _HomeScreenState extends State<HomeScreen> {
+  HomeCubit cubit = HomeCubit();
 
   @override
-  void goToSearchScreen() {
-    Navigator.pushNamed(context, AppRoutes.search);
+  void initState() {
+    super.initState();
+    cubit.actionStream.listen((event) {
+      switch (event) {
+        case GoBack():
+          {
+            Navigator.pop(context);
+          }
+        case GoToSearch():
+          {
+            Navigator.pushNamed(context, AppRoutes.search);
+          }
+      }
+    });
   }
 
   @override
@@ -36,31 +49,35 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel> implements H
     AppConfigProvider appConfigProvider = Provider.of<AppConfigProvider>(
       context,
     );
-    return ChangeNotifierProvider.value(
-      value: viewModel,
-      child: Consumer<HomeViewModel>(
-        builder: (context, provider, child) => Scaffold(
+    return BlocProvider.value(
+      value: cubit,
+      child: BlocBuilder<HomeCubit, HomeState>(
+        builder: (context, state) => Scaffold(
           drawer: Drawer(child: drawerUI(appConfigProvider)),
           appBar: AppBar(
             title: Text(
-              viewModel.index == -1
+              state.index == -1
                   ? "Home"
                   : appConfigProvider.isEnglish
-                  ? categories[viewModel.index].nameEn
-                  : categories[viewModel.index].nameAr,
+                  ? categories[state.index].nameEn
+                  : categories[state.index].nameAr,
             ),
             actions: [
               IconButton(
                 onPressed: () {
-                  viewModel.navigateToSearch();
+                  cubit.doAction(OnSearchIconPressActio());
                 },
                 icon: Icon(IconsaxPlusLinear.search_normal),
               ),
             ],
           ),
-          body: viewModel.index == -1
-              ? HomeTab(onCategoryClick: viewModel.changeSelectedIndex)
-              : NewsTab(category: categories[viewModel.index]),
+          body: state.index == -1
+              ? HomeTab(
+                  onCategoryClick: (int index) {
+                    cubit.doAction(ChangeIndexAction(index));
+                  },
+                )
+              : NewsTab(category: categories[state.index]),
         ),
       ),
     );
@@ -85,7 +102,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel> implements H
         16.verticalSpacing,
         InkWell(
           onTap: () {
-            viewModel.changeSelectedIndex(-1);
+            cubit.doAction(ChangeIndexAction(-1));
           },
           child: Padding(
             padding: const EdgeInsets.all(16.0),
@@ -176,7 +193,4 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel> implements H
       ],
     );
   }
-
-  @override
-  HomeViewModel createViewModel() => HomeViewModel();
 }

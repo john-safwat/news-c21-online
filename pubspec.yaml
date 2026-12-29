@@ -44,6 +44,8 @@ dependencies:
   pretty_dio_logger: ^1.4.0
   flutter_dotenv: ^6.0.2
   retrofit: ^4.9.0
+  flutter_bloc:
+  bloc:
 
 dev_dependencies:
   flutter_test:

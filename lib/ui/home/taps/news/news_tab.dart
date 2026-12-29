@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:new_c21_online/core/base/base_state.dart';
 
 import 'package:new_c21_online/core/extensions/context_extension.dart';
 import 'package:new_c21_online/core/extensions/widget_extension.dart';
 import 'package:new_c21_online/domain/entity/news_category.dart';
-
-import 'package:new_c21_online/ui/home/taps/news/news_view_model.dart';
-import 'package:provider/provider.dart';
+import 'package:new_c21_online/ui/home/taps/news/news_tab_actions.dart';
+import 'package:new_c21_online/ui/home/taps/news/news_tab_logic.dart';
+import 'package:new_c21_online/ui/home/taps/news/news_tab_state.dart';
 
 import '../../widgets/news_card_widget.dart';
 
@@ -19,33 +20,39 @@ class NewsTab extends StatefulWidget {
   State<NewsTab> createState() => _NewsTabState();
 }
 
-class _NewsTabState extends BaseState<NewsTab, NewsViewModel> {
+class _NewsTabState extends State<NewsTab> {
+  NewsTabCubit cubit = NewsTabCubit();
+
   @override
   void initState() {
     super.initState();
-    viewModel.loadSources(widget.category);
+    cubit.add(GetSourcesAction(widget.category));
   }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<NewsViewModel>.value(
-      value: viewModel,
-      child: Consumer<NewsViewModel>(
-        builder: (context, _, _) {
-          if (viewModel.isSourcesLoading) {
+    return BlocProvider.value(
+      value: cubit,
+      child: BlocConsumer<NewsTabCubit, NewsTabState>(
+        listener: (context, state) {
+          // used when i need to do action
+          print(state.sources);
+        },
+        builder: (context, state) {
+          if (state.isSourcesLoading) {
             return Center(child: CircularProgressIndicator());
-          } else if (viewModel.sourcesError != null) {
-            return Center(child: Text(viewModel.sourcesError.toString()));
+          } else if (state.sourcesError != null) {
+            return Center(child: Text(state.sourcesError.toString()));
           } else {
-            if (viewModel.sources.isEmpty) {
+            if (state.sources.isEmpty) {
               return Center(child: Text("There are no sources"));
             } else {
               return Column(
                 children: [
                   DefaultTabController(
-                    length: viewModel.sources.length,
+                    length: state.sources.length,
                     child: TabBar(
-                      tabs: viewModel.sources
+                      tabs: state.sources
                           .map(
                             (source) => Padding(
                               padding: const EdgeInsets.all(8.0),
@@ -57,7 +64,7 @@ class _NewsTabState extends BaseState<NewsTab, NewsViewModel> {
                           )
                           .toList(),
                       onTap: (index) {
-                        viewModel.loadArticles(viewModel.sources[index]);
+                        cubit.add(GetArticlesAction(state.sources[index]));
                       },
                       isScrollable: true,
                       tabAlignment: TabAlignment.start,
@@ -67,14 +74,14 @@ class _NewsTabState extends BaseState<NewsTab, NewsViewModel> {
                   Expanded(
                     child: LayoutBuilder(
                       builder: (_, _) {
-                        if (viewModel.isArticlesLoading) {
+                        if (state.isArticlesLoading) {
                           return Center(child: CircularProgressIndicator());
-                        } else if (viewModel.articleError != null) {
+                        } else if (state.articleError != null) {
                           return Center(
-                            child: Text(viewModel.articleError.toString()),
+                            child: Text(state.articleError.toString()),
                           );
                         } else {
-                          var articles = viewModel.articles;
+                          var articles = state.articles;
                           if (articles.isEmpty) {
                             return Center(child: Text("There are no articles"));
                           } else {
@@ -98,7 +105,4 @@ class _NewsTabState extends BaseState<NewsTab, NewsViewModel> {
       ),
     );
   }
-
-  @override
-  NewsViewModel createViewModel() => NewsViewModel();
 }
